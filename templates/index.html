@@ -27,6 +27,11 @@
     </div>
     {% endif %}
 </div>
+{% if error %}
+<div class="mt-4 p-3 bg-red-100 text-red-700 rounded">
+    {{ error }}
+</div>
+{% endif %}
 
 </body>
 </html>
