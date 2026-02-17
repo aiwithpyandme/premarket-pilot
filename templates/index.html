@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Premarket Pilot MVP</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 p-10">
+
+<div class="max-w-xl mx-auto bg-white p-6 rounded-xl shadow-md">
+    <h1 class="text-2xl font-bold mb-4">Premarket Pilot</h1>
+
+    <form action="/analyze" method="post" class="space-y-4">
+        <input name="ticker" placeholder="Ticker (SPY or QQQ)" required class="w-full p-2 border rounded"/>
+        <input name="premarket_high" placeholder="Premarket High" type="number" step="0.01" required class="w-full p-2 border rounded"/>
+        <input name="premarket_low" placeholder="Premarket Low" type="number" step="0.01" required class="w-full p-2 border rounded"/>
+        <button class="bg-blue-500 text-white px-4 py-2 rounded w-full">Analyze</button>
+    </form>
+
+    {% if ticker %}
+    <div class="mt-6 p-4 bg-gray-50 rounded">
+        <h2 class="font-bold">{{ ticker }} Levels</h2>
+        <p>Previous Day High: {{ pdh }}</p>
+        <p>Previous Day Low: {{ pdl }}</p>
+        <p>Premarket High: {{ premarket_high }}</p>
+        <p>Premarket Low: {{ premarket_low }}</p>
+        <p class="mt-2 font-bold text-lg">Bias: {{ bias }}</p>
+    </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
